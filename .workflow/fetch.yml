@@ -1,18 +1,15 @@
 version: '1.0'
-name: fetch
-displayName: fetch
+name: fetch1
+displayName: fetch1
 triggers:
   trigger: auto
-  pr:
-    branches:
-      precise:
-        - main
   schedule:
-    - cron: '* 0 */2 * * ? *'
+    - cron: '* * */2 * * ? *'
 variables:
   global:
-    - GITHUB_TOKEN
     - TOKEN
+    - TOKEN2
+    - cnb
 stages:
   - name: fetchurl
     displayName: fetchurl
@@ -24,7 +21,7 @@ stages:
         displayName: fetchurl
         nodeVersion: 21.5.0
         commands:
-          - git clone https://dream-deve:${TOKEN}@gitee.com/dream-deve/migu_video.git
+          - git clone https://gitee.com/cyh92/migu_video.git
           - '# git clone https://develop202:${GITHUB_TOKEN}@github.com/develop202/migu_video.git'
           - cd migu_video
           - '# 设置NPM源，提升安装速度'
@@ -33,15 +30,16 @@ stages:
           - '# npm install && node fetchURLByWasm.js'
           - '# npm install && node fetchURLByAndroid.js'
           - '# npm install && node fetchURLByAndroidV2.js'
-          - npm install && node fetchURLByAndroid720p.js
+          - '#npm install && node fetchURLByAndroid720p.js'
           - '# npm install && node fetchURLByWasmV2.js'
+          - npm run install-and-build
           - git config user.name "Gitee流水线"
           - git config user.email "actions@githee.com"
           - git add .
           - '# gitee流水线提交 '
-          - git diff --quiet && git diff --staged --quiet || git commit -m "Update by Gitee流水线"
-          - '# git push -f https://dream-deve:${TOKEN}@gitee.com/dream-deve/migu_video.git main:main'
-          - git push
+          - git diff --quiet && git diff --staged --quiet || git commit -m "Update by Autorun"
+          - git push -f https://cyh92:${TOKEN}@gitee.com/cyh92/migu_video.git cyh-dev:cyh-dev
+          - '#git push'
         strategy:
           retry: '0'
           timeout: 2
