@@ -1,0 +1,29 @@
+main:
+  #push:
+    "crontab: 0 */2 * * *":
+    - docker:
+        # 声明流水线默认使用 Node.js 21 的官方镜像作为构建环境
+        image: node:21
+      stages:
+        # 下面的脚本任务将在 node:22 环境中运行
+        - name: 下载并生成节目单
+          script: |
+              npm run install-and-build      
+              git add .
+              if ! git diff --staged --quiet; then
+                git commit -m "Action Auto Updated"
+                git push --force
+              fi  
+        - name: 克隆并复制节目源
+          script: |
+                cd ..
+                git clone https://gitee.com/cyh92/live.git
+                cp workspace/interface.txt live/source/migu.txt                
+        - name: 提交并更新节目源
+          script: |
+                  cd ..
+                  cd live
+                  git add .
+                  git diff --quiet && git diff --staged --quiet || git commit -m "Update by https://cnb.cool/"
+                  git push -f https://cyh92:7ee85b617bbcda6d61e95376f00727fb@gitee.com/cyh92/live.git main
+              
