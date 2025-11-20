@@ -14,7 +14,7 @@ async function cateList() {
     let liveList = resp.data.body.liveList
     // 热门内容重复
     liveList = liveList.filter((item) => {
-      return item.name != "热门"
+      return item.name == "央视"||item.name=="卫视"||item.name=="地方"||item.name=="教育"
     })
 
     // 央视作为首个分类
