@@ -22,8 +22,9 @@ async function fetchURLByAndroid720p() {
     `<tv generator-info-name="Tak" generator-info-url="https://github.com/develop202/migu_video/">\n`)
 
   // 写入开头
-  appendFile(path, `#EXTM3U x-tvg-url="https://develop202.github.io/migu_video/playback.xml,https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/playback.xml,https://gh-proxy.com/https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/playback.xml" catchup="append" catchup-source="&playbackbegin=\${(b)yyyyMMddHHmmss}&playbackend=\${(e)yyyyMMddHHmmss}"\n`)
+  //appendFile(path, `#EXTM3U x-tvg-url="https://develop202.github.io/migu_video/playback.xml,https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/playback.xml,https://gh-proxy.com/https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/playback.xml" catchup="append" catchup-source="&playbackbegin=\${(b)yyyyMMddHHmmss}&playbackend=\${(e)yyyyMMddHHmmss}"\n`)
 
+   appendFile(path,`咪咕央卫,#genre#\n`)
   // 分类列表
   for (let i = 0; i < datas.length; i++) {
     printBlue(`分类###:${datas[i].name}`)
@@ -46,12 +47,27 @@ async function fetchURLByAndroid720p() {
         printRed(`    节目调整，暂不提供服务`)
         continue
       }
-
+        appendFile(path,`${data[j].name},${resObj.url}\n`)
       // 写入节目
-      appendFile(path, `#EXTINF:-1 svg-id="${data[j].name}" svg-name="${data[j].name}" tvg-logo="${data[j].pics.highResolutionH}" group-title="${datas[i].name}",${data[j].name}\n${resObj.url}\n`)
+      //appendFile(path, `#EXTINF:-1 svg-id="${data[j].name}" svg-name="${data[j].name}" tvg-logo="${data[j].pics.highResolutionH}" group-title="${datas[i].name}",${data[j].name}\n${resObj.url}\n`)
       printGreen(`    节目链接更新成功`)
     }
   }
+
+  const date = new Date();
+  const format2 = date.toLocaleString('zh-CN', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+
+  appendFile(path,`更新时间,#genre#\n`)
+  appendFile(path,`${format2},http://xxxxx.m3u8`)
+
 
   appendFileSync(playbackFile, `</tv>\n`)
 
