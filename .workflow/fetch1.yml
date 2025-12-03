@@ -1,45 +1,70 @@
 version: '1.0'
+<<<<<<< HEAD:.workflow/fetch1.yml
 name: fetch1
 displayName: fetch1
 triggers:
   trigger: auto
   schedule:
     - cron: '* * */2 * * ? *'
+=======
+name: update
+displayName: update
+triggers:
+  trigger: auto
+  schedule:
+    - cron: '* 0 */6 * * ? *'
+>>>>>>> origin/main:.workflow/update.yml
 variables:
   global:
     - TOKEN
     - TOKEN2
     - cnb
 stages:
-  - name: fetchurl
-    displayName: fetchurl
+  - name: update
+    displayName: 更新
     strategy: naturally
     trigger: auto
+    executor: []
     steps:
       - step: build@nodejs
-        name: fetchurl
-        displayName: fetchurl
+        name: update_files
+        displayName: 更新文件
         nodeVersion: 21.5.0
         commands:
+<<<<<<< HEAD:.workflow/fetch1.yml
           - git clone https://gitee.com/cyh92/migu_video.git
           - '# git clone https://develop202:${GITHUB_TOKEN}@github.com/develop202/migu_video.git'
+=======
+          - git clone https://dream-deve:${TOKEN}@gitee.com/dream-deve/migu_video.git
+>>>>>>> origin/main:.workflow/update.yml
           - cd migu_video
           - '# 设置NPM源，提升安装速度'
           - npm config set registry https://registry.npmmirror.com
           - '# 执行编译命令 '
+<<<<<<< HEAD:.workflow/fetch1.yml
           - '# npm install && node fetchURLByWasm.js'
           - '# npm install && node fetchURLByAndroid.js'
           - '# npm install && node fetchURLByAndroidV2.js'
           - '#npm install && node fetchURLByAndroid720p.js'
           - '# npm install && node fetchURLByWasmV2.js'
           - npm run install-and-build
+=======
+          - npm install && node fetchURLByAndroid720p.js
+>>>>>>> origin/main:.workflow/update.yml
           - git config user.name "Gitee流水线"
           - git config user.email "actions@githee.com"
           - git add .
           - '# gitee流水线提交 '
+<<<<<<< HEAD:.workflow/fetch1.yml
           - git diff --quiet && git diff --staged --quiet || git commit -m "Update by Autorun"
           - git push -f https://cyh92:${TOKEN}@gitee.com/cyh92/migu_video.git cyh-dev:cyh-dev
           - '#git push'
+=======
+          - git diff --quiet && git diff --staged --quiet || git commit -m "Update by Gitee流水线"
+          - git push
+        caches: []
+        notify: []
+>>>>>>> origin/main:.workflow/update.yml
         strategy:
           retry: '0'
-          timeout: 2
+          timeout: 4
