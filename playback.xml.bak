@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv generator-info-name="Tak" generator-info-url="https://github.com/develop202/migu_video/">
+    <channel id="CCTV1综合">
+        <display-name lang="zh">CCTV1综合</display-name>
+    </channel>
+    <programme channel="CCTV1综合" start="20251203000000 +0800" stop="20251203000200 +0800">
+        <title lang="zh">平安行2025-1</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203000200 +0800" stop="20251203003500 +0800">
+        <title lang="zh">自然中国-山水工程-不负青山</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203003500 +0800" stop="20251203005515 +0800">
+        <title lang="zh">人口-2025-46</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203005515 +0800" stop="20251203013915 +0800">
+        <title lang="zh">生活早参考-特别节目（生活圈）2025-258</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203013915 +0800" stop="20251203020915 +0800">
+        <title lang="zh">晚间新闻</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203020915 +0800" stop="20251203023735 +0800">
+        <title lang="zh">今日说法-2025-230</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203023735 +0800" stop="20251203024005 +0800">
+        <title lang="zh">宗师列传·大宋词人传-晏殊MV</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203024005 +0800" stop="20251203024700 +0800">
+        <title lang="zh">三餐四季（第二季）-宣传片</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203024700 +0800" stop="20251203042000 +0800">
+        <title lang="zh">山水间的家（第四季）-5</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203042000 +0800" stop="20251203042200 +0800">
+        <title lang="zh">泱泱中华-历史文化街区1</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203042200 +0800" stop="20251203045300 +0800">
+        <title lang="zh">今日说法-2025-230</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203045300 +0800" stop="20251203052700 +0800">
+        <title lang="zh">新闻联播</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203052700 +0800" stop="20251203060000 +0800">
+        <title lang="zh">寻古中国（第二季）-玉城王都石峁城</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203060000 +0800" stop="20251203083745 +0800">
+        <title lang="zh">朝闻天下</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203083745 +0800" stop="20251203092225 +0800">
+        <title lang="zh">生活早参考-特别节目（生活圈）2025-259</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203092225 +0800" stop="20251203101310 +0800">
+        <title lang="zh">四喜第29集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203101310 +0800" stop="20251203110515 +0800">
+        <title lang="zh">四喜第30集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203110515 +0800" stop="20251203115345 +0800">
+        <title lang="zh">四喜第31集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203115345 +0800" stop="20251203120000 +0800">
+        <title lang="zh">秘境之眼-2025-327</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203120000 +0800" stop="20251203123530 +0800">
+        <title lang="zh">新闻30分</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203123530 +0800" stop="20251203131040 +0800">
+        <title lang="zh">今日说法-2025-231</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203131040 +0800" stop="20251203135940 +0800">
+        <title lang="zh">绝密较量第12集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203135940 +0800" stop="20251203145210 +0800">
+        <title lang="zh">绝密较量第13集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203145210 +0800" stop="20251203154055 +0800">
+        <title lang="zh">绝密较量第14集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203154055 +0800" stop="20251203162955 +0800">
+        <title lang="zh">绝密较量第15集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203162955 +0800" stop="20251203172025 +0800">
+        <title lang="zh">绝密较量第16集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203172025 +0800" stop="20251203175925 +0800">
+        <title lang="zh">第一动画乐园-2025-414</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203175925 +0800" stop="20251203182010 +0800">
+        <title lang="zh">第一动画乐园-2025-415</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203182010 +0800" stop="20251203185030 +0800">
+        <title lang="zh">自然中国-山水工程-江澜新卷</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203185030 +0800" stop="20251203190000 +0800">
+        <title lang="zh">秘境之眼-2025-334</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203190000 +0800" stop="20251203194005 +0800">
+        <title lang="zh">新闻联播</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203194005 +0800" stop="20251203200110 +0800">
+        <title lang="zh">焦点访谈</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203200110 +0800" stop="20251203200600 +0800">
+        <title lang="zh">前情提要-乌蒙深处-第25集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203200600 +0800" stop="20251203205745 +0800">
+        <title lang="zh">乌蒙深处25/28</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203205745 +0800" stop="20251203210210 +0800">
+        <title lang="zh">前情提要-乌蒙深处-第26集</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203210210 +0800" stop="20251203220000 +0800">
+        <title lang="zh">乌蒙深处26/28</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203220000 +0800" stop="20251203223515 +0800">
+        <title lang="zh">晚间新闻</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203223515 +0800" stop="20251203232900 +0800">
+        <title lang="zh">延安诗会-2</title>
+    </programme>
+    <programme channel="CCTV1综合" start="20251203232900 +0800" stop="20251203235900 +0800">
+        <title lang="zh">延安诗会-3</title>
+    </programme>
