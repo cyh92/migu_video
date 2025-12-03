@@ -6,16 +6,14 @@ function delay(ms) {
     setTimeout(resolve, ms)
   })
 }
-
 // 获取分类集合
 async function cateList() {
-  try {
-    const resp = await axios.get("https://program-sc.miguvideo.com/live/v2/tv-data/1ff892f2b5ab4a79be6e25b69d2f5d05")
-    let liveList = resp.data.body.liveList
-    // 热门内容重复
-    liveList = liveList.filter((item) => {
-      return item.name == "央视"||item.name=="卫视"||item.name=="地方"||item.name=="教育"
-    })
+  const resp = await axios.get("https://program-sc.miguvideo.com/live/v2/tv-data/1ff892f2b5ab4a79be6e25b69d2f5d05")
+  let liveList = resp.data.body.liveList
+  // 热门内容重复
+  liveList = liveList.filter((item) => {
+    return item.name == "央视"||item.name=="卫视"||item.name=="地方"||item.name=="教育"
+  })
 
   // 央视作为首个分类
   liveList.sort((a, b) => {
