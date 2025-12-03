@@ -42,31 +42,31 @@ async function fetchURLByAndroid720p() {
       // 获取链接
       const resObj = await getAndroidURL720p(data[j].pID)
 
-      if (resObj.url != "") {
-        let z = 1
-        while (z <= 6) {
-          if (z >= 2) {
-            printYellow(`${data[j].name} 获取失败,正在第${z - 1}次重试`)
-          }
-          //因请求失败造成运行错误
-          // const obj = await fetch(`${resObj.url}`, {
-          //   method: "GET",
-          //   redirect: "manual"
-          // })
+      //因请求失败造成运行错误
+      // if (resObj.url != "") {
+      //   let z = 1
+      //   while (z <= 6) {
+      //     if (z >= 2) {
+      //       printYellow(`${data[j].name} 获取失败,正在第${z - 1}次重试`)
+      //     }
+      //     const obj = await fetch(`${resObj.url}`, {
+      //       method: "GET",
+      //       redirect: "manual"
+      //     })
 
-          // const location = obj.headers.get("Location")
-          // if (location.startsWith("http://hlsz")) {
-          //   resObj.url = location
-          //   break
-          // }
-          // if (z == 6) {
-          //   resObj.url = ""
-          // } else {
-          //   await delay(150)
-          // }
-          z++
-        }
-      }
+      //     const location = obj.headers.get("Location")
+      //     if (location.startsWith("http://hlsz")) {
+      //       resObj.url = location
+      //       break
+      //     }
+      //     if (z == 6) {
+      //       resObj.url = ""
+      //     } else {
+      //       await delay(150)
+      //     }
+      //     z++
+      //   }
+      // }
 
       if (resObj.url == "") {
         printRed(`${data[j].name} 更新失败`)
