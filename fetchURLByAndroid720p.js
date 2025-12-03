@@ -48,21 +48,22 @@ async function fetchURLByAndroid720p() {
           if (z >= 2) {
             printYellow(`${data[j].name} 获取失败,正在第${z - 1}次重试`)
           }
-          const obj = await fetch(`${resObj.url}`, {
-            method: "GET",
-            redirect: "manual"
-          })
+          //因请求失败造成运行错误
+          // const obj = await fetch(`${resObj.url}`, {
+          //   method: "GET",
+          //   redirect: "manual"
+          // })
 
-          const location = obj.headers.get("Location")
-          if (location.startsWith("http://hlsz")) {
-            resObj.url = location
-            break
-          }
-          if (z == 6) {
-            resObj.url = ""
-          } else {
-            await delay(150)
-          }
+          // const location = obj.headers.get("Location")
+          // if (location.startsWith("http://hlsz")) {
+          //   resObj.url = location
+          //   break
+          // }
+          // if (z == 6) {
+          //   resObj.url = ""
+          // } else {
+          //   await delay(150)
+          // }
           z++
         }
       }
