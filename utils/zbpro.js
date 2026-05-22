@@ -43,6 +43,10 @@ async function getAllURL(channelImage) {
   const domains = {}
   let sumChannel = 0
   let status = 0
+
+  let updateTimeM3U = null
+  let updateTimeTXT = null
+
   const headers = { Referer: "http://pro.fengcaizb.com" }
   await fetch("http://pro.fengcaizb.com/channels/pro.gz", {
     headers: headers
@@ -73,7 +77,7 @@ async function getAllURL(channelImage) {
     // console.log(datas_js.toString())
     writeFileSync(data_jsPath, datas_js.toString().replace(repoLinkUpdateTimestamp, result.timestamp))
 
-    channelsURLM3U.push(`#EXTM3U x-tvg-url="https://gh-proxy.com/https://raw.githubusercontent.com/develop202/migu_video/refs/heads/main/playback.xml,https://hk.gh-proxy.org/raw.githubusercontent.com/develop202/migu_video/refs/heads/main/playback.xml,https://develop202.github.io/migu_video/playback.xml,https://raw.githubusercontents.com/develop202/migu_video/refs/heads/main/playback.xml" catchup="append" catchup-source="&playbackbegin=\${(b)yyyyMMddHHmmss}&playbackend=\${(e)yyyyMMddHHmmss}"`)
+    channelsURLM3U.push(`#EXTM3U x-tvg-url="https://cnb.cool/my_team/live/-/git/raw/main/playback.xml,https://cyh92.github.io/live/playback.xml,gh-proxy.com/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/playback.xml" catchup="append" catchup-source="&playbackbegin=\${(b)yyyyMMddHHmmss}&playbackend=\${(e)yyyyMMddHHmmss}"`)
     let i = 0
     let lastChannelCate = ""
     for (const channel of result?.data) {
@@ -144,8 +148,10 @@ async function getAllURL(channelImage) {
           // 更新时间
           const updateTime = new Date(result?.timestamp + (8 * 60 * 60 * 1000))
           const updateTimeStr = `更新日期: ${updateTime.getFullYear()}-${updateTime.getMonth() + 1}-${updateTime.getDate()} ${String(updateTime.getHours()).padStart(2, "0")}:${String(updateTime.getMinutes()).padStart(2, "0")}:${String(updateTime.getSeconds()).padStart(2, "0")}`
-          channelsURLM3U.push(`#EXTINF:-1 tvg-id="${channel?.title}" tvg-name="${channel?.title}" tvg-logo="" group-title="${channel?.province}",${updateTimeStr}\n${decryptURL}`)
-          channelsURLTXT.push(`${updateTimeStr},${decryptURL}`)
+          // channelsURLM3U.push(`#EXTINF:-1 tvg-id="${channel?.title}" tvg-name="${channel?.title}" tvg-logo="" group-title="${channel?.province}",${updateTimeStr}\n${decryptURL}`)
+          // channelsURLTXT.push(`${updateTimeStr},${decryptURL}`)
+          updateTimeM3U = `#EXTINF:-1 tvg-id="${channel?.title}" tvg-name="${channel?.title}" tvg-logo="" group-title="${channel?.province}",${updateTimeStr}\n${decryptURL}`
+          updateTimeTXT = `${updateTimeStr},${decryptURL}`
         }
         channelsURLM3U.push(channelURLM3U)
         channelsURLTXT.push(channelURLTXT)
@@ -153,7 +159,11 @@ async function getAllURL(channelImage) {
         printGreen(`${i} ${sumChannel} ${channel?.title} 添加成功！`)
       }
     }
-
+   // 将更新日期追加到末尾
+    if (updateTimeM3U) {
+      channelsURLM3U.push(updateTimeM3U)
+      channelsURLTXT.push(updateTimeTXT)
+    }
     const updateTime = new Date(result?.timestamp + (8 * 60 * 60 * 1000))
     console.log(`文件日期: ${updateTime.getFullYear()}-${updateTime.getMonth() + 1}-${updateTime.getDate()} ${String(updateTime.getHours()).padStart(2, "0")}:${String(updateTime.getMinutes()).padStart(2, "0")}:${String(updateTime.getSeconds()).padStart(2, "0")}`)
   })

@@ -1,4 +1,8 @@
 {
   "name": "migu_video",
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "build": "node fetchURLByzbpro.js",
+    "install-and-build": "npm install && npm run build"
+    }
 }
