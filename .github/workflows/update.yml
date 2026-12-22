@@ -15,10 +15,10 @@ jobs:
         run: |
           npm run install-and-build      
           git add .
-          if ! git diff --staged --quiet; then
-            git commit -m "Action Auto Updated"
-            git push --force
-          fi  
+        #   if ! git diff --staged --quiet; then
+        #     git commit -m "Action Auto Updated"
+        #     git push --force
+        #   fi  
         
       - name: 克隆并复制节目源
         run: |
