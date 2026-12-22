@@ -17,7 +17,7 @@ new-dev:
         - name: 克隆并复制节目源
           script: |
                 cd ..
-                git clone https://cyh92:0294fd9289e314911fa2739566ea1edf@gitee.com/cyh92/mybox.git
+                git clone https://cyh92:${gitee_mybox_token}@gitee.com/cyh92/mybox.git
                 cp workspace/interface.txt mybox/source/migu.m3u
                 cp workspace/playback.xml mybox/playback.xml              
         - name: 提交并更新节目源
@@ -26,9 +26,9 @@ new-dev:
                   cd mybox
                   git add .
                   # 清空原有多地址，避免冲突
-                  git remote set-url origin https://cyh92:0294fd9289e314911fa2739566ea1edf@gitee.com/cyh92/mybox.git
+                  git remote set-url origin https://cyh92:${gitee_mybox_token}@gitee.com/cyh92/mybox.git
                   # 添加第二个仓库（都推 main）
-                  git remote set-url --add origin https://cyh92:d3VlNme5hCoYFr11ebfo9vZHSZL@cnb.cool/my_team/live
+                  git remote set-url --add origin https://cyh92:${cnb_live_token}@cnb.cool/my_team/live
 
                   # 自动检测修改并提交
                   git diff --quiet && git diff --staged --quiet || git commit -m "Update by https://cnb.cool/"
