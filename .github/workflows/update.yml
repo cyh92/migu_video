@@ -19,6 +19,7 @@ jobs:
           git clone https://cyh92:${{ secrets.gitee_mybox_token }}@gitee.com/cyh92/mybox.git
           
       - name: 下载并生成节目单
+        working-directory: migu_video
         run: |
           npm run install-and-build      
           git add .
