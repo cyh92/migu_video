@@ -13,38 +13,42 @@ jobs:
         uses: actions/checkout@v6
         with:
           path: migu_video
-    #   - name: 下载并生成节目单
-    #     run: |
-    #       npm run install-and-build      
-    #       git add .
-    #       if ! git diff --staged --quiet; then
-    #         git commit -m "Action Auto Updated"
-    #         git push --force
-    #       fi  
+
+      - name: 克隆 mybox
+        run: |
+          git clone https://cyh92:${{ secrets.gitee_mybox_token }}@gitee.com/cyh92/mybox.git
+          
+      - name: 下载并生成节目单
+        run: |
+          npm run install-and-build      
+          git add .
+          if ! git diff --staged --quiet; then
+            git commit -m "Action Auto Updated"
+            git push --force
+          fi  
         
       - name: 克隆并复制节目源
-        working-directory: migu_video
-        run: |
-          cd ..
-          ls
-          git clone https://cyh92:${{ secrets.gitee_mybox_token }}@gitee.com/cyh92/mybox.git
-          ls
+        run: |          
           cp migu_video/interface.txt mybox/source/migu.m3u
           cp migu_video/interfaceTXT.txt mybox/source/migu.txt
           cp migu_video/playback.xml mybox/playback.xml 
+
       - name: 生成m3u格式
+        working-directory: mybox
         run: |
-          cd ..
-          ls
-          cd mybox
           sed -i 's/\r$//' scripts/txt2m3u.sh
           bash scripts/txt2m3u.sh source/webtv.txt source/webtv.m3u 
-    
-      - name: 提交并更新节目源
+
+      - name: 设置 git 身份（mybox 仓库）
+        working-directory: mybox
         run: |
-          cd ..
+          git config user.name "auto"
+          git config user.email "auto@xxx.com"
+          
+      - name: 提交并更新节目源
+        working-directory: mybox
+        run: |
           ls
-          cd mybox
           git add .
           # 清空原有多地址，避免冲突
           git remote set-url origin https://cyh92:${{ secrets.gitee_mybox_token }}@gitee.com/cyh92/mybox.git
