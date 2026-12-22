@@ -11,18 +11,20 @@ jobs:
     steps:
       - name: 检出
         uses: actions/checkout@v6
-      - name: 下载并生成节目单
-        run: |
-          npm run install-and-build      
-          git add .
-          if ! git diff --staged --quiet; then
-            git commit -m "Action Auto Updated"
-            git push --force
-          fi  
+    #   - name: 下载并生成节目单
+    #     run: |
+    #       npm run install-and-build      
+    #       git add .
+    #       if ! git diff --staged --quiet; then
+    #         git commit -m "Action Auto Updated"
+    #         git push --force
+    #       fi  
         
       - name: 克隆并复制节目源
         run: |
+          ls
           cd ..
+          ls
           git clone https://cyh92:${gitee_mybox_token}@gitee.com/cyh92/mybox.git
           cp workspace/interface.txt mybox/source/migu.m3u
           cp workspace/interfaceTXT.txt mybox/source/migu.txt
@@ -30,6 +32,7 @@ jobs:
       - name: 生成m3u格式
         run: |
           cd ..
+          ls
           cd mybox
           sed -i 's/\r$//' scripts/txt2m3u.sh
           bash scripts/txt2m3u.sh source/webtv.txt source/webtv.m3u 
@@ -37,6 +40,7 @@ jobs:
       - name: 提交并更新节目源
         run: |
           cd ..
+          ls
           cd mybox
           git add .
           # 清空原有多地址，避免冲突
