@@ -11,6 +11,8 @@ jobs:
     steps:
       - name: 检出
         uses: actions/checkout@v6
+        with:
+          path: migu_video
     #   - name: 下载并生成节目单
     #     run: |
     #       npm run install-and-build      
@@ -21,6 +23,7 @@ jobs:
     #       fi  
         
       - name: 克隆并复制节目源
+        working-directory: migu_video
         run: |
           ls
           cd ..
