@@ -61,7 +61,7 @@ jobs:
 
           # 同时推送到两个仓库的 main 分支
           git push -f origin main
-       - name: 删除旧流程
+      - name: 删除旧流程
         uses: Mattraks/delete-workflow-runs@v2
         with:
           token: ${{ secrets.MY_GITHUB_TOKEN }}
