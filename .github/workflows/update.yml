@@ -11,15 +11,22 @@ jobs:
     steps:
       - name: 检出
         uses: actions/checkout@v6
-      - name: 拉取Gitee仓库
-        env:
-          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
-        run: git clone https://dream-deve:${GITEE_TOKEN}@gitee.com/dream-deve/migu_video.git
-      - name: 更新内容
+      - name: 下载并生成节目单
         run: |
-          cp migu_video/interface.txt .
-          cp migu_video/playback.xml .
-          rm -rf migu_video
+          npm run install-and-build      
+          git add .
+          if ! git diff --staged --quiet; then
+            git commit -m "Action Auto Updated"
+            git push --force
+          fi  
+        
+    #   - name: 克隆并复制节目源
+    #     run: |
+    #       cd ..
+    #       git clone https://cyh92:${gitee_mybox_token}@gitee.com/cyh92/mybox.git
+    #       cp workspace/interface.txt mybox/source/migu.m3u
+    #       cp workspace/interfaceTXT.txt mybox/source/migu.txt
+    #       cp workspace/playback.xml mybox/playback.xml   
       - name: 推送
         run: |
           if ! git diff --quiet --exit-code || [ -n "$(git status --porcelain)" ]; then
