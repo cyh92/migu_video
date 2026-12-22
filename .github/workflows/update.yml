@@ -8,6 +8,8 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
     steps:
       - name: 检出
         uses: actions/checkout@v6
