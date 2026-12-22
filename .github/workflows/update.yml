@@ -17,6 +17,14 @@ jobs:
       - name: 克隆 mybox
         run: |
           git clone https://cyh92:${{ secrets.gitee_mybox_token }}@gitee.com/cyh92/mybox.git
+      - name: 设置 git 身份
+        run: |
+          # migu_video
+          git -C migu_video config user.name "github auto"
+          git -C migu_video config user.email "auto@shturl."
+          # mybox
+          git -C mybox config user.name "github auto"
+          git -C mybox config user.email "auto@shturl."
           
       - name: 下载并生成节目单
         working-directory: migu_video
@@ -38,13 +46,7 @@ jobs:
         working-directory: mybox
         run: |
           sed -i 's/\r$//' scripts/txt2m3u.sh
-          bash scripts/txt2m3u.sh source/webtv.txt source/webtv.m3u 
-
-      - name: 设置 git 身份（mybox 仓库）
-        working-directory: mybox
-        run: |
-          git config user.name "auto"
-          git config user.email "auto@xxx.com"
+          bash scripts/txt2m3u.sh source/webtv.txt source/webtv.m3u       
           
       - name: 提交并更新节目源
         working-directory: mybox
